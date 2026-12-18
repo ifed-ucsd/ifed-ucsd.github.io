@@ -1,0 +1,307 @@
+% Igor Fedorov — CV
+% Build:  pdflatex cv.tex   (run twice), then copy cv.pdf to ../IgorFedorovResume.pdf
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,margin=0.8in,top=0.7in,bottom=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colors ----------
+\definecolor{accent}{HTML}{1F5FAD}
+\definecolor{muted}{HTML}{5F636B}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent}
+
+% ---------- page ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\small\color{muted}\sffamily Igor Fedorov \,\textbar\, \thepage\ of \pageref{LastPage}}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
+
+% ---------- section headings ----------
+\titleformat{\section}{\sffamily\bfseries\large\color{accent}}{}{0pt}{}[\vspace{1pt}{\color{accent!35}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{black!80}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% ---------- lists ----------
+\setlist[itemize]{leftmargin=1.1em,itemsep=1.5pt,parsep=0pt,topsep=2pt,label={\color{muted}\textbullet}}
+\newenvironment{pubs}{\begin{enumerate}[leftmargin=2.0em,itemsep=4pt,parsep=0pt,topsep=2pt,label={\color{muted}\small[\arabic*]}]}{\end{enumerate}}
+\newcounter{pubcount}
+
+% ---------- entries ----------
+% \entry{Organization}{Location}{Title}{Dates}
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & {\color{muted}#2}\\
+    \textit{#3} & {\color{muted}#4}
+  \end{tabularx}\par\vspace{1pt}}
+\newcommand{\me}{\textbf{I.~Fedorov}}
+\newcommand{\venue}[1]{\textit{#1}}
+
+\begin{document}
+\thispagestyle{first}
+
+% ================= HEADER =================
+{\sffamily
+{\fontsize{24}{28}\selectfont\bfseries Igor Fedorov}\par\vspace{4pt}
+{\large\color{muted} Research Scientist, Efficiency \,·\, NVIDIA}\par\vspace{6pt}
+\small
+\href{mailto:fedorov.uofi@gmail.com}{fedorov.uofi@gmail.com} \enspace\textbar\enspace
+\href{https://ifed-ucsd.github.io}{ifed-ucsd.github.io} \enspace\textbar\enspace
+\href{https://scholar.google.com/citations?user=K39YcPYAAAAJ}{Google Scholar} \enspace\textbar\enspace
+\href{https://www.linkedin.com/in/igor-fedorov-43835790}{LinkedIn} \enspace\textbar\enspace
+San Diego, CA
+\par}
+
+% ================= SUMMARY =================
+\section{Summary}
+Research scientist working on efficient deep learning, with a focus on large language model
+compression and inference optimization. At NVIDIA, I work on efficiency research for linear attention. At Meta, I was a
+tech lead for LLM compression and inference optimization for on-device use cases and led
+optimization of the first on-device LLM deployed by Meta. Earlier, at Arm Research, I led
+algorithm research and software development for Arm's neural architecture search framework for
+resource-constrained hardware. Ph.D.\ in Electrical Engineering from UC San Diego.
+
+% ================= EXPERIENCE =================
+\section{Experience}
+
+\entry{NVIDIA}{Remote}{Research Scientist, Efficiency}{Aug 2026 -- Present}
+\begin{itemize}
+  \item Efficiency research on linear attention.
+\end{itemize}
+
+\vspace{5pt}
+\entry{Meta}{Remote}{Staff AI Research Scientist; Tech Lead / Manager / Pod Lead}{June 2022 -- Aug 2026}
+\begin{itemize}
+  \item Tech lead for LLM compression and optimization, leading a team of 4 engineers and scientists.
+  \item Led optimization of the first on-device LLM deployed by Meta, accelerating the model by
+        2.7$\times$ without regressing quality.
+  \item Led efforts on quantization and quantization-aware training, numerics, structured pruning,
+        distillation-based model healing, and efficient long-context inference for all on-device
+        LLMs developed by the wearables organization.
+  \item Research-to-production: introduced KV-cache quantization, sliding-window attention, and
+        hybrid transformer architectures to Meta's on-device models.
+  \item Led efficiency features for MobileLLM-Pro, including int4 quantization targeting CPU and
+        accelerators, and efficient long-context inference with sliding-window attention.
+  \item Led pruning and quantization of Llama Guard 3-1B-INT4, a compact safeguard model for
+        human--AI conversations.
+  \item Core designer of SpinQuant, a rotation-based post-training quantization method used to ship
+        quantized Llama 3 models.
+  \item Built an automated model-optimization pipeline that delivers models under user-defined
+        latency constraints, saving about 90\% of engineering time.
+  \item AutoML and neural architecture search for the ads recommendation system.
+  \item Received a ``Redefines Expectations'' performance rating.
+\end{itemize}
+
+\vspace{5pt}
+\entry{Arm Research}{Boston, MA}{Staff Research Engineer, Machine Learning Research Group}{Apr 2021 -- June 2022}
+\begin{itemize}
+  \item Algorithm research and software development for Arm's proprietary neural architecture search
+        framework, automatically designing performant networks for extremely resource-constrained
+        hardware.
+  \item Differentiable NAS, Bayesian optimization, unstructured and channel pruning, quantization,
+        and compression.
+\end{itemize}
+
+\vspace{5pt}
+\entry{Arm Research}{Boston, MA}{Senior Research Engineer, Machine Learning Research Group}{Sept 2018 -- Apr 2021}
+
+\subsection{Internships}
+\begin{itemize}[itemsep=2pt]
+  \item \textbf{Samsung Research}, San Diego, CA {\color{muted}(June -- Sept 2017)}: deep learning research group.
+  \item \textbf{Qualcomm}, San Diego, CA {\color{muted}(May -- Aug 2015)}: continuous multi-modal
+        authentication system for verifying a mobile user's identity.
+  \item \textbf{Qualcomm}, San Diego, CA {\color{muted}(May 2013 -- Sept 2014)}: real-time, fixed-point C
+        implementation of Fast Stereo Independent Vector Analysis.
+  \item \textbf{Qualcomm}, San Diego, CA {\color{muted}(June -- Aug 2012)}: voice activity detector based on
+        non-negative matrix factorization.
+  \item \textbf{Cisco}, San Jose, CA {\color{muted}(June -- Aug 2011)}: testing framework for NX-OS.
+  \item \textbf{ComEd}, Libertyville, IL {\color{muted}(June -- Aug 2010)}: Transmission and Substation
+        Department, Testing Group.
+\end{itemize}
+
+% ================= EDUCATION =================
+\section{Education}
+\entry{University of California, San Diego}{San Diego, CA}{Ph.D.\ in Electrical Engineering; GPA 4.0}{Sept 2018}
+{\small\color{muted} Advisor: Bhaskar D.\ Rao; co-advisor: Truong Q.\ Nguyen}\par\vspace{5pt}
+\entry{University of Illinois at Urbana-Champaign}{Urbana, IL}{M.S.\ in Electrical Engineering; GPA 3.78}{May 2014}
+{\small\color{muted} Advisor: Pierre Moulin}\par\vspace{5pt}
+\entry{University of Illinois at Urbana-Champaign}{Urbana, IL}{B.S.\ in Electrical Engineering; GPA 3.90}{May 2012}
+{\small\color{muted} James Scholar; Highest Honors}\par
+
+% ================= PUBLICATIONS =================
+\section{Publications}
+{\small\color{muted} * denotes equal contribution. Grouped by topic, most recent first.}
+
+\subsection{Large Language Models}
+\begin{pubs}
+  \item H.~Zhu, Z.~Zhang, H.~Huang, D.~Su, Z.~Liu, J.~Zhao, \me, H.~Pirsiavash, J.~Lee,
+        D.~Z.~Pan, Z.~Wang, Y.~Tian, K.~S.~Tai. ``The Path Not Taken: RLVR Learns Off the
+        Principals.'' \venue{NeurIPS}, 2026.
+  \item H.~Huang*, \me*, A.~Gromov, B.~Beckerman, N.~Suda, D.~Eriksson, M.~Balandat, R.~Conway,
+        P.~Huber, C.~Sankar, A.~Dalmia, Z.~Liu, L.~Wu, T.~Elgamal, A.~Sagar, V.~Chandra,
+        R.~Krishnamoorthi. ``MobileLLM-Flash: Latency-Guided On-Device LLM Design for Industry
+        Scale Deployment.'' \venue{ACL}, 2026.
+  \item P.~Huber, E.~Chang, C.~Sankar, R.~Conway, \me, M.~R.~Arefin, A.~Sagar. ``Short Data, Long
+        Context: Distilling Positional Knowledge in Transformers.'' \venue{arXiv}, 2026.
+  \item P.~Huber, E.~Chang, W.~Wen, \me, T.~Elgamal, H.~Huang, N.~Suda, C.~Sankar, V.~Vogeti,
+        Y.~Wang, A.~Gladkov, K.~S.~Tai, A.~Elogeel, T.~Hefny, V.~Chandra, A.~Aly, A.~Kumar,
+        R.~Krishnamoorthi, A.~Sagar. ``MobileLLM-Pro Technical Report.'' \venue{arXiv}, 2025.
+  \item Z.~Liu, C.~Zhao, \me, B.~Soran, D.~Choudhary, R.~Krishnamoorthi, V.~Chandra, Y.~Tian,
+        T.~Blankevoort. ``SpinQuant: LLM Quantization with Learned Rotations.'' \venue{ICLR}, 2025.
+  \item \me, K.~Plawiak, L.~Wu, T.~Elgamal, N.~Suda, E.~Smith, H.~Zhan, J.~Chi, Y.~Hulovatyy,
+        K.~Patel, Z.~Liu, C.~Zhao, Y.~Shi, T.~Blankevoort, M.~Pasupuleti, B.~Soran,
+        Z.~Delpierre~Coudert, R.~Alao, R.~Krishnamoorthi, V.~Chandra. ``Llama Guard 3-1B-INT4:
+        Compact and Efficient Safeguard for Human-AI Conversations.'' \venue{arXiv}, 2024.
+  \item Z.~Liu, C.~Zhao, F.~Iandola, C.~Lai, Y.~Tian, \me, Y.~Xiong, E.~Chang, Y.~Shi,
+        R.~Krishnamoorthi, L.~Lai, V.~Chandra. ``MobileLLM: Optimizing Sub-billion Parameter
+        Language Models for On-Device Use Cases.'' \venue{ICML}, 2024.
+  \setcounter{pubcount}{\value{enumi}}
+\end{pubs}
+
+\subsection{Neural Architecture Search and Efficient Inference}
+\begin{pubs}\setcounter{enumi}{\value{pubcount}}
+  \item P.~Behnam, U.~Kamal, S.~V.~Ganesh, Z.~Li, M.~Jurado, A.~Khare, \me, G.~Liu, A.~Tumanov.
+        ``$\nabla$QDARTS: Quantization as an Elastic Dimension to Differentiable NAS.''
+        \venue{Transactions on Machine Learning Research (TMLR)}, 2025.
+  \item A.~Annavajjala, A.~Khare, A.~Agrawal, \me, H.~Latapie, M.~Lee, A.~Tumanov. ``D$\epsilon$pS:
+        Delayed $\epsilon$-Shrinking for Faster Once-For-All Training.'' \venue{ECCV}, 2024.
+  \item W.~Wen, K.~Liu, \me, X.~Zhang, H.~Yin, W.~Chu, K.~Hassani, M.~Sun, J.~Liu, X.~Wang,
+        L.~Jiang, Y.~Chen, B.~Zhang, X.~Liu, D.~Cheng, Z.~Chen, G.~Zhao, F.~Han, J.~Yang, Y.~Hao,
+        L.~Xiong, W.~Chen. ``Rankitect: Ranking Architecture Search Battling World-class Engineers
+        at Meta Scale.'' \venue{WWW (Companion)}, 2024.
+  \item H.~Zheng, K.~Liu, \me, X.~Zhang, W.~Chen, W.~Wen. ``SiGeo: Sub-One-Shot NAS via
+        Geometry of Loss Landscape.'' \venue{KDD}, 2024.
+  \item T.~Zhang, W.~Wen, \me, X.~Liu, B.~Zhang, F.~Han, W.~Chen, Y.~Han, F.~Yan, H.~Li,
+        Y.~Chen. ``DistDNAS: Search Efficient Feature Interactions within 2 Hours.''
+        \venue{IEEE BigData}, 2024.
+  \item Y.~Chai, D.~Tripathy, C.~Zhou, D.~Gope, \me, R.~Matas, D.~Brooks, G.~Wei,
+        P.~Whatmough. ``PerfSAGE: Generalized Inference Performance Predictor for Arbitrary Deep
+        Learning Models on Edge Devices.'' \venue{arXiv}, 2023.
+  \item A.~Kag, \me, A.~Gangrade, P.~N.~Whatmough, V.~Saligrama. ``Efficient Edge Inference by
+        Selective Query.'' \venue{ICLR}, 2023.
+  \item \me, R.~Matas, H.~Tann, C.~Zhou, M.~Mattina, P.~N.~Whatmough. ``UDC: Unified DNAS for
+        Compressible TinyML Models for Neural Processing Units.'' \venue{NeurIPS}, 2022.
+  \item K.~Bhardwaj, J.~Ward, C.~Tung, D.~Gope, L.~Meng, \me, A.~Chalfin, P.~Whatmough,
+        D.~Loh. ``Restructurable Activation Networks.'' \venue{arXiv}, 2022.
+  \item A.~Kag, \me, A.~Gangrade, P.~N.~Whatmough, V.~Saligrama. ``Achieving High TinyML
+        Accuracy through Selective Cloud Interactions.'' \venue{ICML DyNN Workshop}, 2022.
+  \item C.~Banbury*, C.~Zhou*, \me*, R.~M.~Navarro, U.~Thakker, D.~Gope, V.~J.~Reddi,
+        M.~Mattina, P.~N.~Whatmough. ``MicroNets: Neural Network Architectures for Deploying
+        TinyML Applications on Commodity Microcontrollers.'' \venue{MLSys}, 2021.
+  \item \me, M.~Stamenovic, C.~Jensen, L.~Yang, A.~Mandell, Y.~Gan, M.~Mattina,
+        P.~N.~Whatmough. ``TinyLSTMs: Efficient Neural Speech Enhancement for Hearing Aids.''
+        \venue{INTERSPEECH}, 2020.
+  \item S.~Sandha, M.~Aggarwal, \me, M.~Srivastava. ``Mango: A Python Library for Parallel
+        Hyperparameter Tuning.'' \venue{ICASSP}, 2020.
+  \item \me, R.~P.~Adams, M.~Mattina, P.~N.~Whatmough. ``SpArSe: Sparse Architecture Search
+        for CNNs on Resource-Constrained Microcontrollers.'' \venue{NeurIPS}, 2019.
+  \setcounter{pubcount}{\value{enumi}}
+\end{pubs}
+
+\subsection{Model Compression and Sparsity}
+\begin{pubs}\setcounter{enumi}{\value{pubcount}}
+  \item U.~Thakker, \me, C.~Zhou, D.~Gope, M.~Mattina, G.~Dasika, J.~Beu. ``Compressing RNNs to
+        Kilobyte Budget for IoT Devices Using Kronecker Products.'' \venue{ACM Journal on Emerging
+        Technologies in Computing Systems}, vol.~17, 2021.
+  \item C.~Lee, \me, B.~D.~Rao, H.~Garudadri. ``SSGD: Sparsity-promoting Stochastic Gradient
+        Descent Algorithm for Unbiased DNN Pruning.'' \venue{ICASSP}, 2020.
+  \item U.~Thakker, \me, J.~Beu, D.~Gope, C.~Zhou, G.~Dasika, M.~Mattina. ``Pushing the Limits
+        of RNN Compression.'' \venue{NeurIPS Workshop on Energy Efficient Machine Learning and
+        Cognitive Computing}, 2019.
+  \item \me, B.~D.~Rao. ``Re-Weighted Learning for Sparsifying Deep Neural Networks.''
+        \venue{arXiv:1802.01616}, 2018.
+  \setcounter{pubcount}{\value{enumi}}
+\end{pubs}
+
+\subsection{Sparse Signal Recovery, Dictionary Learning, and Matrix Factorization}
+\begin{pubs}\setcounter{enumi}{\value{pubcount}}
+  \item \me. ``Structured Learning with Scale Mixture Priors.'' \venue{Ph.D.\ dissertation},
+        University of California, San Diego, 2018.
+  \item K.~Kreutz-Delgado, B.~D.~Rao, \me, S.~Das. ``Dictionaries in Machine Learning.''
+        \venue{Signal Processing and Machine Learning Theory} (book chapter), 2023.
+  \item \me, B.~D.~Rao. ``Multimodal Sparse Bayesian Dictionary Learning.'' \venue{arXiv}, 2018.
+  \item \me, A.~Nalci, R.~Giri, B.~D.~Rao, T.~Q.~Nguyen, H.~Garudadri. ``A Unified Framework for
+        Sparse Non-Negative Least Squares using Multiplicative Updates and the Non-Negative Matrix
+        Factorization Problem.'' \venue{Signal Processing}, vol.~146, pp.~79--91, 2018.
+  \item A.~Nalci, \me, M.~Al-Shoukairi, T.~T.~Liu, B.~D.~Rao. ``Rectified Gaussian Scale
+        Mixtures and the Sparse Non-Negative Least Squares Problem.'' \venue{IEEE Transactions on
+        Signal Processing}, vol.~66, no.~12, pp.~3124--3139, 2018.
+  \item \me, R.~Giri, B.~D.~Rao, T.~Q.~Nguyen. ``Relevance Subject Machine: A Novel Person
+        Re-Identification Framework.'' \venue{arXiv:1703.10645}, 2017.
+  \item \me, B.~D.~Rao, T.~Q.~Nguyen. ``Multimodal Sparse Bayesian Dictionary Learning Applied to
+        Multimodal Data Classification.'' \venue{ICASSP}, 2017.
+  \item \me, R.~Giri, B.~D.~Rao, T.~Q.~Nguyen. ``Robust Bayesian Method for Simultaneous Block
+        Sparse Signal Recovery with Applications to Face Recognition.'' \venue{ICIP}, 2016.
+  \setcounter{pubcount}{\value{enumi}}
+\end{pubs}
+
+\subsection{Medical Imaging, Vision, and Other}
+\begin{pubs}\setcounter{enumi}{\value{pubcount}}
+  \item \me, S.~Obrzut, B.~Song, B.~D.~Rao. ``SPECT Image Reconstruction under Imaging Time
+        Constraints.'' \venue{51st Asilomar Conference on Signals, Systems, and Computers}, 2017.
+  \item \me, B.~Song, B.~D.~Rao, I.~Levitan, S.~Obrzut. ``Total Variation Regularization in
+        I-123 Ioflupane SPECT Reconstruction.'' \venue{Journal of Nuclear Medicine}, 2017.
+  \item \me. ``Kinect Depth Video Compression for Action Recognition.'' \venue{M.S.\ thesis},
+        University of Illinois at Urbana-Champaign, 2014.
+  \item A.~Khosrowpour, \me, A.~Holynski, J.~C.~Niebles, M.~Golparvar-Fard. ``Automated Worker
+        Activity Analysis in Indoor Environments for Direct-Work Rate Improvement from Long
+        Sequences of RGB-D Images.'' \venue{Construction Research Congress}, 2014.
+  \item P.~S.~Shenoy, \me, T.~Neyens, P.~T.~Krein. ``Power Delivery for Series Connected Voltage
+        Domains in Digital Circuits.'' \venue{International Conference on Energy Aware Computing},
+        2011.
+\end{pubs}
+
+% ================= PATENTS =================
+\section{Patents}
+\begin{itemize}[itemsep=3pt]
+  \item \me, P.~Whatmough. ``Neural Network System and Training Method.'' US patent application
+        17576101, 2023.
+  \item \me, R.~Matas, C.~Zhou, H.~Tann, P.~Whatmough, M.~Mattina. ``System, Devices and/or
+        Processes for Designing Neural Network Processing Devices.'' US patent application
+        17394048, 2023.
+  \item H.~Tann, R.~Navarro, \me, C.~Zhou, P.~Whatmough, M.~Mattina. ``System, Devices and/or
+        Processes for Defining a Search Space for Neural Network Processing Device
+        Architectures.'' US patent application.
+  \item M.~Haddon, \me, R.~Jeyapaul, P.~N.~Whatmough, Z.~Liu. ``Error Detection.'' US patent
+        application.
+  \item M.~El-Khamy, \me, J.~Lee. ``Image Denoising Neural Network Architecture and Method of
+        Training the Same.'' US patent, 2020.
+\end{itemize}
+
+% ================= TEACHING =================
+\section{Teaching}
+\begin{itemize}[itemsep=2pt]
+  \item ECON 120A: Econometrics A, UC San Diego {\color{muted}(Instructor; Fall 2026, Winter 2027)}
+  \item WES 267: Introduction to Digital Signal Processing, UC San Diego
+  \item ECE 161B: Digital Signal Processing, UC San Diego
+  \item ECE 445: Senior Design, University of Illinois at Urbana-Champaign
+\end{itemize}
+
+% ================= HONORS =================
+\section{Honors and Awards}
+\begin{itemize}[itemsep=2pt]
+  \item ARCS Foundation Fellowship, 2015 -- 2018
+  \item ECE Departmental Fellowship, UC San Diego, 2014
+  \item Jules D.\ Falzer Scholarship for outstanding scholastic record, UIUC, 2012
+\end{itemize}
+
+% ================= SKILLS =================
+\section{Skills}
+\textbf{Programming:} Python, PyTorch, TensorFlow, C/C++, MATLAB, \LaTeX \qquad
+\textbf{Languages:} English, Russian (fluent)
+
+\end{document}
